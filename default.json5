@@ -48,10 +48,12 @@
     },
 
     // Everything except major merges straight to the base branch; majors open a PR.
+    // ignoreTests: merge without waiting for CI; the Renovate app is a ruleset bypass actor.
     {
       "matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest"],
       "automerge": true,
-      "automergeType": "branch"
+      "automergeType": "branch",
+      "ignoreTests": true
     },
     {
       "matchUpdateTypes": ["major"],
