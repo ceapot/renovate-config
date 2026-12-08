@@ -64,6 +64,17 @@
       "commitMessageExtra": "( {{currentDigestShort}} → {{newDigestShort}} )"
     },
 
+    // Talos and Kubernetes minor bumps are node upgrades, not file edits: the pin in talconfig.yaml
+    // does not change running nodes, so open a PR instead of merging it silently.
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": [
+        "ghcr.io/siderolabs/installer",
+        "ghcr.io/siderolabs/kubelet"
+      ],
+      "automerge": false
+    },
+
     // Commit scopes
     { "matchDatasources": ["docker"], "semanticCommitScope": "container" },
     { "matchDatasources": ["helm"], "semanticCommitScope": "helm" },
